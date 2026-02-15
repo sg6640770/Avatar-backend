@@ -11,11 +11,12 @@ const didRoutes = require("./routes/did.routes")
 const app = express();
 connectDB();
 
-
 app.use(cors({
-  origin: "http://localhost:3000",
-  credentials: true,
+  origin: "*",
+  methods: ["GET", "POST"],
+  credentials: true
 }));
+
 
 app.use(express.json());
 
@@ -25,6 +26,6 @@ app.use("/api/livekit", livekitRoutes);
 app.use("/api/did", didRoutes);
 
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
+app.listen(PORT,"0.0.0.0", () => {
   console.log(`Backend running on http://localhost:${PORT}`);
 });
